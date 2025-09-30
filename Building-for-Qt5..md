@@ -1,3 +1,4 @@
+# It seems to build the qt5 feature you need to execute cmake twice. First with VCPKG_MANIFEST_INSTALL=OFF
 ```bash
 john@vmubuntu:~/qt5proj/testQtBasicUtils/build$ cmake -S .. -B . -DVCPKG_MANIFEST_INSTALL=OFF -DVCPKG_MANIFEST_NO_DEFAULT_FEATURES=ON -DSELECT_QT_VERSION="Qt5" --preset qt5-vcpkg-ninja
 Preset CMake variables:
