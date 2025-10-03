@@ -1,5 +1,5 @@
 Welcome to the testQtBasicUtils wiki!
 
-[[MSVC Installation Instructions]]  
+[[MSVC Instructions]]  
 [[Linux Instructions]]  
 
