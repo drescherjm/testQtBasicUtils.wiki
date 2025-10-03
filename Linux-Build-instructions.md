@@ -20,7 +20,7 @@ john@ubuntu01:~/code$
 john@ubuntu01:~/code$ cd testQtBasicUtils/build
 john@ubuntu01:~/code/testQtBasicUtils/build$
 ```
-### This project has a CMakePresets.json with several presets that can make the initial settings less work.
+## This project has a CMakePresets.json with several presets that can make the initial settings less work.
 We can see the following:
 ```bash
 john@ubuntu01:~/code/testQtBasicUtils/build$ cmake -S .. --list-presets
@@ -29,3 +29,5 @@ Available configure presets:
   "qt5-vcpkg-ninja"
   "qt6-vcpkg-ninja"
 ```
+
+For this demo we will choose **qt5-vcpkg-ninja**
