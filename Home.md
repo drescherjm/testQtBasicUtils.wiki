@@ -1,3 +1,3 @@
 Welcome to the testQtBasicUtils wiki!
 
-[[Building for Qt5.]]
+[[MSVC Installation Instructions]]  
