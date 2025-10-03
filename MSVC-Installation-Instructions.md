@@ -51,7 +51,7 @@ Available configure presets:
 
 For this demo we are on MS Windows with Visual Studio 2022 installed so ***qt6-vcpkg-vs2022*** is a good choice.
 
-## Configure with cmake using the presets
+## Configure with cmake using the presets.
 
 ```powershell
 PS C:\Users\John\code\testQtBasicUtils\build> cmake -S .. --preset qt6-vcpkg-vs2022
