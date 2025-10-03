@@ -896,3 +896,4 @@ MSBuild version 17.14.23+b0019275e for .NET Framework
   Total Test time (real) =  53.94 sec
 PS C:\Users\John\code\testQtBasicUtils\build>
 ```
+**Note:** On MSVC the tests are in the **RUN_TESTS** target. On other systems its the **test** target.
