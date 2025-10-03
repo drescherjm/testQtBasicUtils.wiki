@@ -530,3 +530,247 @@ testQtBasicUtils_QT_VERSION=5
 -- Build files have been written to: /home/john/code/testQtBasicUtils/build
 john@ubuntu01:~/code/testQtBasicUtils/build$
 ```
+After you have cmake configure it will use the preset you selected and that will setup the CMAKE_TOOLCHAIN for vcpkg witch will have vcpkg install the dependencies listed in the vcpkg.json file in the root folder of the project. Since vcpkg caches the installed binaries many of the dependencies didn't need to be built this time so the install of the dependencies was fast.
+
+## Now build the project:
+```bash
+john@ubuntu01:~/code/testQtBasicUtils/build$ cmake --build .
+[10/12] Building CXX object Utilities/Testing/CMakeFiles/BasicTest.dir/src/testxml.cxx.o
+/home/john/code/testQtBasicUtils/Utilities/Testing/src/testxml.cxx: In function 'bool test9()':
+/home/john/code/testQtBasicUtils/Utilities/Testing/src/testxml.cxx:358:25: warning: 'QXmlInputSource' is deprecated [-Wdeprecated-declarations]
+  358 |         QXmlInputSource source;
+      |                         ^~~~~~
+In file included from /home/john/code/testQtBasicUtils/Utilities/Testing/src/testxml.cxx:9:
+/home/john/code/testQtBasicUtils/build/vcpkg_installed/x64-linux/include/qt5/QtXml/qxml.h:197:49: note: declared here
+  197 | class QT_DEPRECATED_VERSION(5, 15) Q_XML_EXPORT QXmlInputSource
+      |                                                 ^~~~~~~~~~~~~~~
+/home/john/code/testQtBasicUtils/Utilities/Testing/src/testxml.cxx:360:26: warning: 'QXmlSimpleReader' is deprecated: Use QXmlStreamReader [-Wdeprecated-declarations]
+  360 |         QXmlSimpleReader reader;
+      |                          ^~~~~~
+/home/john/code/testQtBasicUtils/build/vcpkg_installed/x64-linux/include/qt5/QtXml/qxml.h:275:75: note: declared here
+  275 | class QT_DEPRECATED_VERSION_X(5, 15, "Use QXmlStreamReader") Q_XML_EXPORT QXmlSimpleReader
+      |                                                                           ^~~~~~~~~~~~~~~~
+/home/john/code/testQtBasicUtils/Utilities/Testing/src/testxml.cxx:361:23: warning: 'bool QDomDocument::setContent(QXmlInputSource*, QXmlReader*, QString*, int*, int*)' is deprecated: Use other overloads instead [-Wdeprecated-declarations]
+  361 |         doc.setContent(&source, &reader);
+      |         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+In file included from /home/john/code/testQtBasicUtils/build/vcpkg_installed/x64-linux/include/qt5/QtXml/QDomDocument:1,
+                 from /home/john/code/vcpkg/buildtrees/qt-basic-utils/src/c1e1b2d14f-f45b606379.clean/Libraries/src/qbuLog/qbuLogPCH.h:6,
+                 from /home/john/code/testQtBasicUtils/build/Utilities/Testing/CMakeFiles/BasicTest.dir/cmake_pch.hxx:5,
+                 from <command-line>:
+/home/john/code/testQtBasicUtils/build/vcpkg_installed/x64-linux/include/qt5/QtXml/qdom.h:356:10: note: declared here
+  356 |     bool setContent(QXmlInputSource *source, QXmlReader *reader, QString *errorMsg=nullptr, int *errorLine=nullptr, int *errorColumn=nullptr );
+      |          ^~~~~~~~~~
+[12/12] Linking CXX executable bin/BasicTest
+john@ubuntu01:~/code/testQtBasicUtils/build$
+```
+
+## Now run the unit tests:
+```bash
+john@ubuntu01:~/code/testQtBasicUtils/build$ cmake --build . --target test
+[0/1] Running tests...
+Test project /home/john/code/testQtBasicUtils/build
+      Start  1: DBSingleQuote0
+ 1/98 Test  #1: DBSingleQuote0 ...................   Passed    0.07 sec
+      Start  2: DBSingleQuote0_WF
+ 2/98 Test  #2: DBSingleQuote0_WF ................   Passed    0.05 sec
+      Start  3: DBSingleQuote1
+ 3/98 Test  #3: DBSingleQuote1 ...................   Passed    0.05 sec
+      Start  4: DBSingleQuote1_WF
+ 4/98 Test  #4: DBSingleQuote1_WF ................   Passed    0.05 sec
+      Start  5: DBSingleQuote2
+ 5/98 Test  #5: DBSingleQuote2 ...................   Passed    0.05 sec
+      Start  6: DBSingleQuote2_WF
+ 6/98 Test  #6: DBSingleQuote2_WF ................   Passed    0.05 sec
+      Start  7: DBSingleQuote3
+ 7/98 Test  #7: DBSingleQuote3 ...................   Passed    0.05 sec
+      Start  8: DBSingleQuote3_WF
+ 8/98 Test  #8: DBSingleQuote3_WF ................   Passed    0.05 sec
+      Start  9: DBSingleQuote4
+ 9/98 Test  #9: DBSingleQuote4 ...................   Passed    0.05 sec
+      Start 10: DBSingleQuote4_WF
+10/98 Test #10: DBSingleQuote4_WF ................   Passed    0.05 sec
+      Start 11: DBSingleQuote5
+11/98 Test #11: DBSingleQuote5 ...................   Passed    0.05 sec
+      Start 12: DBSingleQuote5_WF
+12/98 Test #12: DBSingleQuote5_WF ................   Passed    0.05 sec
+      Start 13: DBSingleQuote6
+13/98 Test #13: DBSingleQuote6 ...................   Passed    0.05 sec
+      Start 14: DBSingleQuote6_WF
+14/98 Test #14: DBSingleQuote6_WF ................   Passed    0.05 sec
+      Start 15: DBSingleQuote7
+15/98 Test #15: DBSingleQuote7 ...................   Passed    0.05 sec
+      Start 16: DBSingleQuote7_WF
+16/98 Test #16: DBSingleQuote7_WF ................   Passed    0.05 sec
+      Start 17: DBSingleQuote8
+17/98 Test #17: DBSingleQuote8 ...................   Passed    0.05 sec
+      Start 18: DBSingleQuote8_WF
+18/98 Test #18: DBSingleQuote8_WF ................   Passed    0.05 sec
+      Start 19: DBSingleQuote9
+19/98 Test #19: DBSingleQuote9 ...................   Passed    0.05 sec
+      Start 20: DBSingleQuote9_WF
+20/98 Test #20: DBSingleQuote9_WF ................   Passed    0.05 sec
+      Start 21: DBSingleQuote10
+21/98 Test #21: DBSingleQuote10 ..................   Passed    0.05 sec
+      Start 22: DBSingleQuote11
+22/98 Test #22: DBSingleQuote11 ..................   Passed    0.05 sec
+      Start 23: DBSingleQuote12
+23/98 Test #23: DBSingleQuote12 ..................   Passed    0.07 sec
+      Start 24: DBSingleQuote13
+24/98 Test #24: DBSingleQuote13 ..................   Passed    0.05 sec
+      Start 25: DBSingleQuote14
+25/98 Test #25: DBSingleQuote14 ..................   Passed    0.05 sec
+      Start 26: DBSingleQuote15
+26/98 Test #26: DBSingleQuote15 ..................   Passed    0.05 sec
+      Start 27: DBSingleQuote16
+27/98 Test #27: DBSingleQuote16 ..................   Passed    0.05 sec
+      Start 28: DBSingleQuote17
+28/98 Test #28: DBSingleQuote17 ..................   Passed    0.05 sec
+      Start 29: DBSingleQuote18
+29/98 Test #29: DBSingleQuote18 ..................   Passed    0.06 sec
+      Start 30: DBSingleQuote19
+30/98 Test #30: DBSingleQuote19 ..................   Passed    0.11 sec
+      Start 31: StringOpts0
+31/98 Test #31: StringOpts0 ......................   Passed    0.06 sec
+      Start 32: StringOpts1
+32/98 Test #32: StringOpts1 ......................   Passed    0.06 sec
+      Start 33: StringOpts2
+33/98 Test #33: StringOpts2 ......................   Passed    0.06 sec
+      Start 34: StringOpts3
+34/98 Test #34: StringOpts3 ......................   Passed    0.05 sec
+      Start 35: SetVariable0
+35/98 Test #35: SetVariable0 .....................   Passed    0.05 sec
+      Start 36: SetVariable1
+36/98 Test #36: SetVariable1 .....................   Passed    0.06 sec
+      Start 37: InvalidOpt0
+37/98 Test #37: InvalidOpt0 ......................   Passed    0.06 sec
+      Start 38: InvalidOpt1
+38/98 Test #38: InvalidOpt1 ......................   Passed    0.03 sec
+      Start 39: InvalidOpt2
+39/98 Test #39: InvalidOpt2 ......................   Passed    0.05 sec
+      Start 40: Test0
+40/98 Test #40: Test0 ............................   Passed    0.06 sec
+      Start 41: Test1
+41/98 Test #41: Test1 ............................   Passed    0.06 sec
+      Start 42: StringListArg0
+42/98 Test #42: StringListArg0 ...................   Passed    0.06 sec
+      Start 43: StringListArg1
+43/98 Test #43: StringListArg1 ...................   Passed    0.06 sec
+      Start 44: StringListOpt0
+44/98 Test #44: StringListOpt0 ...................   Passed    0.06 sec
+      Start 45: StringListOpt1
+45/98 Test #45: StringListOpt1 ...................   Passed    0.06 sec
+      Start 46: PropMap0
+46/98 Test #46: PropMap0 .........................   Passed    0.05 sec
+      Start 47: PropMap1
+47/98 Test #47: PropMap1 .........................   Passed    0.07 sec
+      Start 48: BoolOpt1
+48/98 Test #48: BoolOpt1 .........................   Passed    0.07 sec
+      Start 49: BoolOpt2
+49/98 Test #49: BoolOpt2 .........................   Passed    0.06 sec
+      Start 50: ExtBoolOpt1
+50/98 Test #50: ExtBoolOpt1 ......................   Passed    0.06 sec
+      Start 51: ExtBoolOpt2
+51/98 Test #51: ExtBoolOpt2 ......................   Passed    0.06 sec
+      Start 52: ExtBoolOpt3
+52/98 Test #52: ExtBoolOpt3 ......................   Passed    0.06 sec
+      Start 53: ExtBoolOpt4
+53/98 Test #53: ExtBoolOpt4 ......................   Passed    0.06 sec
+      Start 54: ExtBoolOpt5
+54/98 Test #54: ExtBoolOpt5 ......................   Passed    0.06 sec
+      Start 55: FloatArgs0
+55/98 Test #55: FloatArgs0 .......................   Passed    0.06 sec
+      Start 56: FloatArgs1
+56/98 Test #56: FloatArgs1 .......................   Passed    0.06 sec
+      Start 57: FloatArgs2
+57/98 Test #57: FloatArgs2 .......................   Passed    0.06 sec
+      Start 58: FloatArgs3
+58/98 Test #58: FloatArgs3 .......................   Passed    0.03 sec
+      Start 59: FloatArgs4
+59/98 Test #59: FloatArgs4 .......................   Passed    0.05 sec
+      Start 60: FloatArgs5
+60/98 Test #60: FloatArgs5 .......................   Passed    0.05 sec
+      Start 61: FloatArgs6
+61/98 Test #61: FloatArgs6 .......................   Passed    0.06 sec
+      Start 62: FloatArgs7
+62/98 Test #62: FloatArgs7 .......................   Passed    0.06 sec
+      Start 63: FloatArgs8
+63/98 Test #63: FloatArgs8 .......................   Passed    0.03 sec
+      Start 64: DoubleArgs0
+64/98 Test #64: DoubleArgs0 ......................   Passed    0.08 sec
+      Start 65: DoubleArgs1
+65/98 Test #65: DoubleArgs1 ......................   Passed    0.07 sec
+      Start 66: DoubleArgs2
+66/98 Test #66: DoubleArgs2 ......................   Passed    0.06 sec
+      Start 67: DoubleArgs3
+67/98 Test #67: DoubleArgs3 ......................   Passed    0.03 sec
+      Start 68: DoubleArgs4
+68/98 Test #68: DoubleArgs4 ......................   Passed    0.05 sec
+      Start 69: DoubleArgs5
+69/98 Test #69: DoubleArgs5 ......................   Passed    0.05 sec
+      Start 70: DoubleArgs6
+70/98 Test #70: DoubleArgs6 ......................   Passed    0.06 sec
+      Start 71: DoubleArgs7
+71/98 Test #71: DoubleArgs7 ......................   Passed    0.06 sec
+      Start 72: DoubleArgs8
+72/98 Test #72: DoubleArgs8 ......................   Passed    0.06 sec
+      Start 73: XMLExport0
+73/98 Test #73: XMLExport0 .......................   Passed    0.06 sec
+      Start 74: XMLExport1
+74/98 Test #74: XMLExport1 .......................   Passed    0.06 sec
+      Start 75: XMLExport2
+75/98 Test #75: XMLExport2 .......................   Passed    0.06 sec
+      Start 76: XMLExport3
+76/98 Test #76: XMLExport3 .......................   Passed    0.05 sec
+      Start 77: XMLExport4
+77/98 Test #77: XMLExport4 .......................   Passed    0.06 sec
+      Start 78: XMLExport5
+78/98 Test #78: XMLExport5 .......................   Passed    0.06 sec
+      Start 79: XMLExport6
+79/98 Test #79: XMLExport6 .......................   Passed    0.05 sec
+      Start 80: XMLExport7
+80/98 Test #80: XMLExport7 .......................   Passed    0.06 sec
+      Start 81: XMLExport8
+81/98 Test #81: XMLExport8 .......................   Passed    0.06 sec
+      Start 82: XMLExport9
+82/98 Test #82: XMLExport9 .......................   Passed    0.06 sec
+      Start 83: XMLExport10
+83/98 Test #83: XMLExport10 ......................   Passed    0.06 sec
+      Start 84: XMLExport11
+84/98 Test #84: XMLExport11 ......................   Passed    0.06 sec
+      Start 85: XMLImport0
+85/98 Test #85: XMLImport0 .......................   Passed    0.06 sec
+      Start 86: XMLPerformance0
+86/98 Test #86: XMLPerformance0 ..................   Passed    5.03 sec
+      Start 87: UserProp0
+87/98 Test #87: UserProp0 ........................   Passed    0.05 sec
+      Start 88: UserProp1
+88/98 Test #88: UserProp1 ........................   Passed    0.06 sec
+      Start 89: UserProp2
+89/98 Test #89: UserProp2 ........................   Passed    0.06 sec
+      Start 90: UserProp3
+90/98 Test #90: UserProp3 ........................   Passed    0.06 sec
+      Start 91: UserProp4
+91/98 Test #91: UserProp4 ........................   Passed    0.06 sec
+      Start 92: UserProp5
+92/98 Test #92: UserProp5 ........................   Passed    0.06 sec
+      Start 93: UserProp6
+93/98 Test #93: UserProp6 ........................   Passed    0.03 sec
+      Start 94: UserProp7
+94/98 Test #94: UserProp7 ........................   Passed    0.05 sec
+      Start 95: UserProp8_PropMap_operator=
+95/98 Test #95: UserProp8_PropMap_operator= ......   Passed    0.08 sec
+      Start 96: UserProp9_PropList_operator=
+96/98 Test #96: UserProp9_PropList_operator= .....   Passed    0.06 sec
+      Start 97: UserProp10
+97/98 Test #97: UserProp10 .......................   Passed    0.03 sec
+      Start 98: UserProp11
+98/98 Test #98: UserProp11 .......................   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 98
+
+Total Test time (real) =  10.33 sec
+john@ubuntu01:~/code/testQtBasicUtils/build$
+```
+
+**Note:** On MSVC the tests are in the **RUN_TESTS** target. On other systems its the **test** target.
+
