@@ -414,7 +414,6 @@ usbutils
 util-linux
 uuid-runtime
 valgrind
-vcpkg_qt_manifest_mode_example
 vim-common
 vim-tiny
 wget
