@@ -1,4 +1,4 @@
-For a minimal lxc ubuntu-25.04 system:
+## For a minimal lxc ubuntu-25.04 system:
 ```bash
 john@ubuntu01:~/code$ lsb_release -a
 No LSB modules are available.
@@ -7,7 +7,7 @@ Description:    Ubuntu 25.04
 Release:        25.04
 Codename:       plucky
 ```
-I have the following packages installed when testing Qt5:
+## I have the following packages installed when testing Qt5:
 ```bash
 john@ubuntu01:~/code$ apt-mark showmanual
 adduser
